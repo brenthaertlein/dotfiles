@@ -30,6 +30,16 @@ brew "terraform"
 brew "ansible"
 brew "atuin"
 brew "stow"
+# file management — yazi + its preview helpers
+brew "yazi"
+brew "ffmpeg"        # video thumbnails
+brew "sevenzip"      # archive previews / extract
+brew "poppler"       # PDF previews
+brew "fd"            # yazi search (s)
+brew "resvg"         # SVG previews
+brew "imagemagick"   # HEIC/AVIF/JXL previews
+brew "exiftool"      # photo metadata (yazi: O → Show EXIF)
 cask "font-meslo-lg-nerd-font"
 cask "iterm2"
 cask "orbstack"
+cask "mucommander"   # FOSS dual-pane GUI file manager

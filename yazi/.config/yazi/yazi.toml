@@ -1,0 +1,26 @@
+#:schema https://yazi-rs.github.io/schemas/yazi.json
+# Only overrides live here; everything else falls back to Yazi's built-in defaults.
+
+[mgr]
+ratio          = [ 1, 3, 4 ]   # wider preview pane for photos
+sort_by        = "natural"     # IMG_2.jpg before IMG_10.jpg
+sort_dir_first = true
+linemode       = "mtime"
+show_hidden    = true          # toggle with "."
+
+[preview]
+max_width  = 1000
+max_height = 1000
+
+[opener]
+quicklook = [
+	{ run = "qlmanage -p %s >/dev/null 2>&1", desc = "Quick Look", for = "macos", orphan = true },
+]
+
+[open]
+# Prepended so the built-in rules still apply to everything else.
+# Image/video picker ("O"): Open (default app) → Quick Look → Reveal in Finder / EXIF
+prepend_rules = [
+	{ mime = "image/*",         use = [ "open", "quicklook", "reveal" ] },
+	{ mime = "{audio,video}/*", use = [ "play", "quicklook", "reveal" ] },
+]

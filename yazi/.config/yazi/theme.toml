@@ -1,0 +1,5 @@
+#:schema https://yazi-rs.github.io/schemas/theme.json
+# Flavor installed by bootstrap.sh: ya pkg add yazi-rs/flavors:catppuccin-mocha
+[flavor]
+dark  = "catppuccin-mocha"
+light = "catppuccin-mocha"

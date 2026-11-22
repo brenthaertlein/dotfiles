@@ -30,16 +30,18 @@ Each directory is a [stow package](docs/stow.md) — symlinked into `$HOME` via 
 | **vim** | `~/.vimrc` | [docs/vim.md](docs/vim.md) |
 | **tmux** | `~/.tmux.conf` | [docs/tmux.md](docs/tmux.md) |
 | **starship** | `~/.config/starship.toml` | [docs/starship.md](docs/starship.md) |
+| **yazi** | `~/.config/yazi/`, `~/.zshrc.d/yazi.zsh` | [docs/yazi.md](docs/yazi.md) |
 
 ### Brewfile
 
 | Category | Packages |
 |---|---|
 | **Shell & TUI** | tmux, starship, fzf, fzf-tab, ripgrep, bat, zoxide, eza, tree, jq |
+| **Files** | yazi (+ ffmpeg, sevenzip, poppler, fd, resvg, imagemagick, exiftool) |
 | **System** | curl, wget, stow, btop, fastfetch, mtr |
 | **Development** | git, gh, python, node (via n) |
 | **Cloud & Infra** | awscli, kubectl, k9s, helm, terraform, ansible |
-| **Casks** | font-meslo-lg-nerd-font, iTerm2, OrbStack |
+| **Casks** | font-meslo-lg-nerd-font, iTerm2, OrbStack, muCommander |
 
 ## Structure
 
@@ -53,7 +55,8 @@ dotfiles/
 ├── ansible/                            playbook + inventory
 ├── bootstrap.sh                        entry point (Homebrew + brew bundle + Ansible)
 ├── stow.sh                             deploys symlinks
-├── macos.sh                            macOS system preferences
+├── yazi/.config/yazi/                  →  ~/.config/yazi/
+├── macos.sh                            macOS system preferences + Finder tweaks
 └── Brewfile                            package manifest
 ```
 
@@ -113,7 +116,7 @@ dotfiles/
 
 | Category | Recommended | Alternatives | Notes |
 |---|---|---|---|
-| File manager | **yazi** | ranger, nnn, lf | Async I/O, image preview, vim keybinds |
+| File manager | yazi *(in use)* | ranger, nnn, lf | GUI side: [docs/finder.md](docs/finder.md) |
 | Git TUI | **lazygit** | tig | Staging, rebase, conflict resolution |
 | Diff viewer | **git-delta** | diff-so-fancy | Better diffs everywhere |
 | Network | **bandwhich** | nethogs | Bandwidth by process |
