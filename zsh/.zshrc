@@ -56,8 +56,14 @@ for p in /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
   [[ -f $p ]] && source $p && break
 done
 
-if command -v kubectl >/dev/null; then
-  source <(kubectl completion zsh)
+if (( $+commands[kubectl] )); then
+  # Cache completions; regenerate only when the kubectl binary changes (saves ~250ms per shell)
+  _kc_cache="${XDG_CACHE_HOME:-$HOME/.cache}/zsh/kubectl-completion.zsh"
+  if [[ ! -s $_kc_cache || $commands[kubectl] -nt $_kc_cache ]]; then
+    mkdir -p "${_kc_cache:h}" && kubectl completion zsh >| "$_kc_cache"
+  fi
+  source "$_kc_cache"
+  unset _kc_cache
 fi
 
 alias ls='eza --icons --group-directories-first'
